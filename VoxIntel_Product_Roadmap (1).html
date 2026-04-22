@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoxIntel AI — Product Roadmap & Project Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+  :root {
+    --dp:#3B0764;--mid:#6D28D9;--lite:#EDE9FE;--pale:#F5F3FF;
+    --ng:#00FF87;--lav:#C4B5FD;--soft:#A78BFA;
+    --teal:#0891B2;--lteal:#CFFAFE;
+    --grn:#065F46;--lgrn:#D1FAE5;
+    --amb:#92400E;--lamb:#FEF3C7;
+    --red:#991B1B;--lred:#FEE2E2;
+    --wht:#FFFFFF;--gray:#6B7280;--dgray:#374151;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:#07021A;color:var(--wht);min-height:100vh;overflow-x:auto;}
+
+  /* HEADER */
+  .header{background:var(--dp);border-bottom:1px solid rgba(109,40,217,.4);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+  .logo-wave{display:flex;align-items:center;gap:3px;}
+  .wave-bar{width:4px;border-radius:2px;background:var(--mid);animation:wp 1.4s ease-in-out infinite;}
+  .wave-bar:nth-child(1){height:10px;animation-delay:0s;}
+  .wave-bar:nth-child(2){height:16px;animation-delay:.1s;}
+  .wave-bar:nth-child(3){height:22px;animation-delay:.2s;}
+  .wave-bar:nth-child(4){height:16px;animation-delay:.3s;}
+  .wave-bar:nth-child(5){height:28px;background:var(--ng);animation-delay:.4s;}
+  .wave-bar:nth-child(6){height:16px;animation-delay:.5s;}
+  .wave-bar:nth-child(7){height:10px;animation-delay:.6s;}
+  @keyframes wp{0%,100%{opacity:.6;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.15);}}
+  .brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--wht);}
+  .brand span{color:var(--ng);}
+  .subtitle{font-family:'DM Mono',monospace;font-size:10px;color:var(--soft);letter-spacing:.08em;}
+  .hdr-right{display:flex;gap:14px;align-items:center;}
+  .legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--lav);}
+  .dot{width:9px;height:9px;border-radius:50%;}
+
+  /* GOALS BAR */
+  .goals-bar{background:rgba(109,40,217,.1);border-bottom:1px solid rgba(109,40,217,.2);padding:10px 28px;display:flex;gap:20px;flex-wrap:wrap;}
+  .goal-chip{display:flex;align-items:center;gap:7px;background:rgba(0,255,135,.07);border:1px solid rgba(0,255,135,.22);border-radius:5px;padding:5px 11px;font-size:11px;color:var(--ng);font-family:'DM Mono',monospace;}
+
+  /* PROJECT PLAN SECTION */
+  .plan-section{padding:24px 28px 0;}
+  .section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--lav);margin-bottom:16px;letter-spacing:.02em;}
+
+  .releases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+  @media(max-width:900px){.releases-grid{grid-template-columns:repeat(2,1fr);}}
+
+  .release-card{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:transform .15s,box-shadow .15s;}
+  .release-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.5);}
+
+  .rc-header{padding:12px 16px;display:flex;align-items:flex-start;gap:10px;}
+  .rc-rank{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1;flex-shrink:0;}
+  .rc-head-text{}
+  .rc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;line-height:1.2;}
+  .rc-dates{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;margin-top:3px;opacity:.8;}
+
+  .rc-body{padding:12px 16px;background:rgba(0,0,0,.25);}
+  .rc-hypothesis{font-size:10px;font-family:'DM Mono',monospace;padding:6px 9px;border-radius:5px;margin-bottom:10px;line-height:1.5;}
+  .rc-desc{font-size:12px;line-height:1.55;color:rgba(255,255,255,.78);margin-bottom:10px;}
+
+  .rc-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .score-box{background:rgba(255,255,255,.06);border-radius:5px;padding:6px 8px;text-align:center;}
+  .score-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--gray);letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px;}
+  .score-stars{font-size:10px;color:var(--ng);}
+
+  .rc-features{margin-top:10px;}
+  .rc-feature{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;}
+  .feat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+  .feat-text{font-size:11px;color:rgba(255,255,255,.7);line-height:1.4;}
+
+  /* Color themes for release cards */
+  .r1 .rc-header{background:linear-gradient(135deg,#065F46,#059669);}
+  .r1 .rc-rank{color:#6EE7B7;}
+  .r1 .rc-hypothesis{background:rgba(6,95,70,.35);color:#6EE7B7;border:1px solid rgba(6,95,70,.5);}
+  .r1 .feat-dot{background:#6EE7B7;}
+
+  .r2 .rc-header{background:linear-gradient(135deg,#1E3A5F,#0891B2);}
+  .r2 .rc-rank{color:#67E8F9;}
+  .r2 .rc-hypothesis{background:rgba(8,145,178,.2);color:#67E8F9;border:1px solid rgba(8,145,178,.4);}
+  .r2 .feat-dot{background:#67E8F9;}
+
+  .r3 .rc-header{background:linear-gradient(135deg,#4C1D95,#6D28D9);}
+  .r3 .rc-rank{color:#C4B5FD;}
+  .r3 .rc-hypothesis{background:rgba(109,40,217,.25);color:#C4B5FD;border:1px solid rgba(109,40,217,.4);}
+  .r3 .feat-dot{background:#C4B5FD;}
+
+  .r4 .rc-header{background:linear-gradient(135deg,#7C2D12,#C2410C);}
+  .r4 .rc-rank{color:#FED7AA;}
+  .r4 .rc-hypothesis{background:rgba(194,65,12,.2);color:#FED7AA;border:1px solid rgba(194,65,12,.4);}
+  .r4 .feat-dot{background:#FED7AA;}
+
+  .r5 .rc-header{background:linear-gradient(135deg,#1E1B4B,#4338CA);}
+  .r5 .rc-rank{color:#A5B4FC;}
+  .r5 .rc-hypothesis{background:rgba(67,56,202,.2);color:#A5B4FC;border:1px solid rgba(67,56,202,.35);}
+  .r5 .feat-dot{background:#A5B4FC;}
+
+  .r6 .rc-header{background:linear-gradient(135deg,#701A75,#9333EA);}
+  .r6 .rc-rank{color:#E879F9;}
+  .r6 .rc-hypothesis{background:rgba(147,51,234,.2);color:#E879F9;border:1px solid rgba(147,51,234,.35);}
+  .r6 .feat-dot{background:#E879F9;}
+
+  /* ROADMAP STICKY BOARD */
+  .board-section{padding:0 28px 28px;}
+  .board{display:flex;gap:16px;min-width:max-content;align-items:flex-start;padding-bottom:8px;}
+
+  .release-col{display:flex;flex-direction:column;gap:0;width:265px;flex-shrink:0;}
+  .rel-hdr{border-radius:8px 8px 0 0;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;}
+  .rel-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;}
+  .rel-tag{font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;border-radius:3px;font-weight:500;letter-spacing:.05em;}
+  .rel-body{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-top:none;border-radius:0 0 8px 8px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+
+  .grp-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);padding:0 3px 5px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:6px;}
+  .stickies{display:flex;flex-direction:column;gap:7px;margin-bottom:6px;}
+
+  .sticky{border-radius:5px;padding:9px 11px;position:relative;cursor:default;transition:transform .15s,box-shadow .15s;border-left:3px solid transparent;}
+  .sticky:hover{transform:translateY(-2px) rotate(.3deg);box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:10;}
+  .sticky-text{font-size:11px;font-weight:500;line-height:1.4;color:#1A1A2E;}
+  .sticky-meta{display:flex;align-items:center;gap:5px;margin-top:5px;}
+  .sg{font-family:'DM Mono',monospace;font-size:8px;padding:2px 5px;border-radius:3px;font-weight:600;background:rgba(0,0,0,.12);color:rgba(0,0,0,.5);}
+  .st{font-family:'DM Mono',monospace;font-size:7px;padding:2px 4px;border-radius:3px;background:rgba(255,255,255,.32);color:rgba(0,0,0,.45);text-transform:uppercase;letter-spacing:.04em;}
+  .rn{font-family:'DM Mono',monospace;font-size:8px;padding:2px 5px;border-radius:3px;font-weight:700;background:rgba(0,0,0,.15);color:rgba(0,0,0,.5);}
+  .pd{width:6px;height:6px;border-radius:50%;margin-left:auto;flex-shrink:0;}
+  .p1c{background:#00FF87;}.p2c{background:#FCD34D;}.p3c{background:#94A3B8;}
+
+  .s-green{background:#B7F5D5;border-left-color:#00C26B;}
+  .s-teal{background:#A5F3FC;border-left-color:#0891B2;}
+  .s-purple{background:#DDD6FE;border-left-color:#7C3AED;}
+  .s-amber{background:#FDE68A;border-left-color:#D97706;}
+  .s-slate{background:#CBD5E1;border-left-color:#475569;}
+  .s-lime{background:#D9F99D;border-left-color:#65A30D;}
+  .s-orange{background:#FED7AA;border-left-color:#EA580C;}
+  .s-sky{background:#BAE6FD;border-left-color:#0284C7;}
+  .s-pink{background:#FBCFE8;border-left-color:#DB2777;}
+  .s-indigo{background:#C7D2FE;border-left-color:#4338CA;}
+
+  .col-live .rel-hdr{background:linear-gradient(135deg,#065F46,#047857);}
+  .col-live .rel-title{color:#D1FAE5;}
+  .col-live .rel-tag{background:#022C22;color:#6EE7B7;}
+  .col-r1 .rel-hdr{background:linear-gradient(135deg,#065F46,#059669);}
+  .col-r1 .rel-title{color:#D1FAE5;}
+  .col-r1 .rel-tag{background:#022C22;color:#6EE7B7;}
+  .col-r2 .rel-hdr{background:linear-gradient(135deg,#1E3A5F,#0891B2);}
+  .col-r2 .rel-title{color:#CFFAFE;}
+  .col-r2 .rel-tag{background:#062030;color:#67E8F9;}
+  .col-r3 .rel-hdr{background:linear-gradient(135deg,#4C1D95,#6D28D9);}
+  .col-r3 .rel-title{color:#EDE9FE;}
+  .col-r3 .rel-tag{background:#1E0650;color:#C4B5FD;}
+  .col-r4 .rel-hdr{background:linear-gradient(135deg,#7C2D12,#C2410C);}
+  .col-r4 .rel-title{color:#FED7AA;}
+  .col-r4 .rel-tag{background:#3C0A00;color:#FDBA74;}
+  .col-r5 .rel-hdr{background:linear-gradient(135deg,#1E1B4B,#4338CA);}
+  .col-r5 .rel-title{color:#EEF2FF;}
+  .col-r5 .rel-tag{background:#0A0820;color:#A5B4FC;}
+  .col-r6 .rel-hdr{background:linear-gradient(135deg,#4A044E,#9333EA);}
+  .col-r6 .rel-title{color:#FAE8FF;}
+  .col-r6 .rel-tag{background:#2D0030;color:#E879F9;}
+
+  .rdivider{width:1px;min-height:280px;background:linear-gradient(to bottom,transparent,rgba(109,40,217,.3) 20%,rgba(109,40,217,.3) 80%,transparent);flex-shrink:0;align-self:stretch;margin-top:42px;}
+
+  .footer{padding:14px 28px;border-top:1px solid rgba(109,40,217,.2);display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+  .fnote{font-size:10px;color:var(--gray);font-family:'DM Mono',monospace;}
+  .fcopy{font-size:10px;color:var(--gray);margin-left:auto;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="logo-wave">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+    <div>
+      <div class="brand">Vox<span>Intel</span> AI</div>
+      <div class="subtitle">PRODUCT ROADMAP + 3-MONTH PROJECT PLAN — APR 2026</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="legend-item"><div class="dot p1c"></div>P1 Must Ship</div>
+    <div class="legend-item"><div class="dot p2c"></div>P2 Next Version</div>
+    <div class="legend-item"><div class="dot p3c"></div>P3 Nice to Have</div>
+  </div>
+</div>
+
+<div class="goals-bar">
+  <div class="goal-chip">SG1 — Rep MEDDIC score improves ≥10pp in 30 days, no manual action</div>
+  <div class="goal-chip">SG2 — VP Sales onboards 3-rep pilot in &lt;10 min, zero setup call</div>
+  <div class="goal-chip">SG3 — Manager reviews all deal health + assigns actions in &lt;5 min/week</div>
+</div>
+
+<!-- PROJECT PLAN -->
+<div class="plan-section">
+  <div class="section-title">⬛ 6 RELEASES · 3-MONTH PROJECT PLAN · RANKED BY IMPACT</div>
+  <div class="releases-grid">
+
+    <!-- R1 -->
+    <div class="release-card r1">
+      <div class="rc-header">
+        <div class="rc-rank">#1</div>
+        <div class="rc-head-text">
+          <div class="rc-name">Proof of Adoption</div>
+          <div class="rc-dates">APR 22 – MAY 5 · 2 WEEKS · DEVANSHU + YB</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: Reps adopt VoxIntel voluntarily when their personal score improvement is visible and delivered without any action required.</div>
+        <div class="rc-desc">Ships the weekly rep score email — an automated HubSpot trigger that fires every Monday showing each rep their MEDDIC improvement delta vs. 30-day baseline. Devanshu writes one Supabase query; Y.B. writes the HubSpot template. Proven if 70%+ of Syniverse reps open and reference the email within 2 weeks.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★★</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Weekly MEDDIC score delta email — auto-sent Monday AM per rep</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Before/after improvement vs. rep's own 30-day rolling baseline</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Top gap called out: "You missed Economic Buyer on 4 of 5 calls"</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R2 -->
+    <div class="release-card r2">
+      <div class="rc-header">
+        <div class="rc-rank">#2</div>
+        <div class="rc-head-text">
+          <div class="rc-name">Self-Serve Pilot</div>
+          <div class="rc-dates">MAY 6–19 · 2 WEEKS · DEVANSHU</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: A VP Sales will activate a pilot within 48 hours of signing if they can do it themselves in under 10 minutes with no setup call.</div>
+        <div class="rc-desc">Builds the Retool External App 3-step wizard: enter rep emails → calendar sync confirmed → "VoxIntel is listening" green screen. Uses the Retool External App framework already live for Syniverse. Proven if the next two customers after Syniverse activate fully without Y.B. spending more than 15 min on setup.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★★</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">3-step onboarding wizard: emails → calendar → confirmation</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Progress bar + checklist UI — zero support ticket required</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">In-app 2-min welcome video: what rep sees, what manager sees</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R3 -->
+    <div class="release-card r3">
+      <div class="rc-header">
+        <div class="rc-rank">#3</div>
+        <div class="rc-head-text">
+          <div class="rc-name">Manager's 5-Min Friday</div>
+          <div class="rc-dates">MAY 20 – JUN 2 · 2 WEEKS · DEVANSHU + YB</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: A manager will pay for VoxIntel at the team level if they can review all deal health in under 5 minutes without watching any recordings.</div>
+        <div class="rc-desc">Ships the daily deal digest as a Slack message: one line per active deal — rep name, deal name, last call date, top MEDDIC gap, one GPT-4 next action. Built on the existing AI SDR Slack digest infrastructure (Vercel cron + Supabase + OpenAI). Proven if the Syniverse manager references it as something they'd miss in the Week 3 check-in.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★★</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★★</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Daily 8am Slack digest: one line per deal, top gap, #1 next action</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">GPT-4 prompt chain: transcript → manager-ready directive</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Deal Brain: surfaces open questions from prior calls on same deal</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R4 -->
+    <div class="release-card r4">
+      <div class="rc-header">
+        <div class="rc-rank">#4</div>
+        <div class="rc-head-text">
+          <div class="rc-name">Rep Coaching Card</div>
+          <div class="rc-dates">JUN 3–16 · 2 WEEKS · DEVANSHU</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: Reps will share their portable MEDDIC score profile when changing jobs, creating word-of-mouth distribution at near-zero CAC.</div>
+        <div class="rc-desc">A shareable URL per rep: cumulative MEDDIC score history, top 3 coaching improvements, "Coached by VoxIntel" badge. Static Retool public page or Next.js render from Supabase data. Proven if at least one rep shares the card outside their company within 30 days of launch.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★★☆</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★☆</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★☆</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Shareable rep profile URL — portable score history</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">"Coached by VoxIntel" badge — rep identity + professional credential</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Share tracking: card view → new VP demo request instrumented</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R5 -->
+    <div class="release-card r5">
+      <div class="rc-header">
+        <div class="rc-rank">#5</div>
+        <div class="rc-head-text">
+          <div class="rc-name">Multi-Tenant Self-Serve</div>
+          <div class="rc-dates">JUN 17–30 · 2 WEEKS · DEVANSHU</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: VoxIntel can onboard a new paying customer end-to-end — Stripe payment to first coached call — with zero Y.B. involvement.</div>
+        <div class="rc-desc">Completes the full zero-touch funnel: Stripe payment → org provisioned → reps active → first scorecard sent, all without Y.B. Devanshu finishes role-based access (rep/manager/admin) and the seat management UI. Proven if customer #5 or #6 completes onboarding with no inbound support request.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★★☆</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★☆</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★☆</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Role-based access: rep / manager / admin views separated</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Sub-user seat management UI — add/remove reps without Y.B.</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Full Stripe → Supabase → Retool zero-touch provisioning</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- R6 -->
+    <div class="release-card r6">
+      <div class="rc-header">
+        <div class="rc-rank">#6</div>
+        <div class="rc-head-text">
+          <div class="rc-name">B.A.S.I.C. Phase-Flip Beta</div>
+          <div class="rc-dates">JUL 1–14 · 2 WEEKS · DEVANSHU + YB</div>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-hypothesis">HYPOTHESIS: Reps close more deals when VoxIntel switches from MEDDIC qualification to B.A.S.I.C. deal-advancement prompts after the economic buyer is confirmed.</div>
+        <div class="rc-desc">Ships B.A.S.I.C. methodology layer to 2–3 beta customers: second OpenAI prompt chain triggered when MEDDIC score crosses a threshold, surfacing B.A.S.I.C. prompts instead. Answers David C.'s "feature not company" challenge and is the first step toward the patent application for the phase-flip detection mechanism.</div>
+        <div class="rc-scores">
+          <div class="score-box"><div class="score-label">Customer Appeal</div><div class="score-stars">★★★☆☆</div></div>
+          <div class="score-box"><div class="score-label">KPI Impact</div><div class="score-stars">★★★★☆</div></div>
+          <div class="score-box"><div class="score-label">Hypothesis</div><div class="score-stars">★★★★☆</div></div>
+        </div>
+        <div class="rc-features">
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Phase-flip detection: auto-switch MEDDIC → B.A.S.I.C. mid-call</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">B.A.S.I.C. post-call scoring: Bridge, Articulate, Support, Initiate, Clarify</div></div>
+          <div class="rc-feature"><div class="feat-dot"></div><div class="feat-text">Beta with 2–3 customers only — calibrate threshold on live call data</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- STICKY BOARD -->
+<div class="board-section">
+  <div class="section-title">🗂 STICKY BOARD — FEATURES BY RELEASE (left = most important)</div>
+  <div class="board">
+
+    <!-- LIVE TODAY -->
+    <div class="release-col col-live">
+      <div class="rel-hdr"><div class="rel-title">LIVE TODAY</div><div class="rel-tag">PRODUCTION</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">🎙 Coaching Engine</div>
+        <div class="stickies">
+          <div class="sticky s-green"><div class="sticky-text">Bot joins Zoom/Teams via calendar sync — zero setup</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-green"><div class="sticky-text">MEDDIC gap detection — &lt;2 sec latency</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-green"><div class="sticky-text">Live coaching prompts on rep screen during call</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+        </div>
+        <div class="grp-lbl">📋 Post-Call</div>
+        <div class="stickies">
+          <div class="sticky s-teal"><div class="sticky-text">MEDDIC scorecard email — auto-sent 60 sec after call</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-teal"><div class="sticky-text">Deal risk flag + #1 next action in scorecard</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+        </div>
+        <div class="grp-lbl">⚙️ Infra</div>
+        <div class="stickies">
+          <div class="sticky s-slate"><div class="sticky-text">Supabase multi-tenant + RLS, Stripe billing, GitHub CI/CD</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-slate"><div class="sticky-text">HubSpot sync: score + risk + next action per call</div><div class="sticky-meta"><span class="st">live</span><div class="pd p1c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rdivider"></div>
+
+    <!-- R1 -->
+    <div class="release-col col-r1">
+      <div class="rel-hdr"><div class="rel-title">#1 PROOF OF ADOPTION</div><div class="rel-tag">APR 22–MAY 5</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">📈 Rep Score Loop [SG1]</div>
+        <div class="stickies">
+          <div class="sticky s-green"><div class="sticky-text">Weekly score delta email — auto Monday AM, no rep action needed</div><div class="sticky-meta"><span class="sg">SG1</span><span class="rn">R1</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-green"><div class="sticky-text">Before/after vs. 30-day rolling baseline per rep</div><div class="sticky-meta"><span class="sg">SG1</span><span class="rn">R1</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-green"><div class="sticky-text">"Top gap" callout: specific MEDDIC criterion most missed this week</div><div class="sticky-meta"><span class="sg">SG1</span><span class="rn">R1</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-lime"><div class="sticky-text">Team score comparison — rep sees where they rank (manager opt-in)</div><div class="sticky-meta"><span class="rn">R1</span><div class="pd p2c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rdivider"></div>
+
+    <!-- R2 -->
+    <div class="release-col col-r2">
+      <div class="rel-hdr"><div class="rel-title">#2 SELF-SERVE PILOT</div><div class="rel-tag">MAY 6–19</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">🚀 Onboarding Wizard [SG2]</div>
+        <div class="stickies">
+          <div class="sticky s-sky"><div class="sticky-text">3-step wizard: rep emails → calendar sync → green confirmation screen</div><div class="sticky-meta"><span class="sg">SG2</span><span class="rn">R2</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-sky"><div class="sticky-text">Progress bar + checklist — no support ticket, no Y.B. call</div><div class="sticky-meta"><span class="sg">SG2</span><span class="rn">R2</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-sky"><div class="sticky-text">In-app 2-min welcome video: what rep sees vs. manager sees</div><div class="sticky-meta"><span class="sg">SG2</span><span class="rn">R2</span><div class="pd p2c"></div></div></div>
+          <div class="sticky s-teal"><div class="sticky-text">Onboarding completion tracking — HubSpot deal stage auto-updates to "Active"</div><div class="sticky-meta"><span class="rn">R2</span><div class="pd p1c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rdivider"></div>
+
+    <!-- R3 -->
+    <div class="release-col col-r3">
+      <div class="rel-hdr"><div class="rel-title">#3 MANAGER'S 5-MIN FRIDAY</div><div class="rel-tag">MAY 20–JUN 2</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">🧠 Deal Digest [SG3]</div>
+        <div class="stickies">
+          <div class="sticky s-purple"><div class="sticky-text">Daily Slack digest: rep, deal, last call, top gap, #1 next action</div><div class="sticky-meta"><span class="sg">SG3</span><span class="rn">R3</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-purple"><div class="sticky-text">GPT-4 prompt chain: call transcript → manager-ready next-action directive</div><div class="sticky-meta"><span class="sg">SG3</span><span class="rn">R3</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-purple"><div class="sticky-text">Deal Brain: surfaces unanswered questions from prior calls on same deal</div><div class="sticky-meta"><span class="sg">SG3</span><span class="rn">R3</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-indigo"><div class="sticky-text">At-risk deal flag: 2+ MEDDIC gaps + no activity in 7 days</div><div class="sticky-meta"><span class="rn">R3</span><div class="pd p2c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rdivider"></div>
+
+    <!-- R4+R5 -->
+    <div class="release-col col-r4">
+      <div class="rel-hdr"><div class="rel-title">#4 REP COACHING CARD</div><div class="rel-tag">JUN 3–16</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">🎯 Viral Distribution</div>
+        <div class="stickies">
+          <div class="sticky s-orange"><div class="sticky-text">Shareable rep URL: MEDDIC score history + top 3 improvements</div><div class="sticky-meta"><span class="rn">R4</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-orange"><div class="sticky-text">"Coached by VoxIntel" badge — portable professional credential</div><div class="sticky-meta"><span class="rn">R4</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-amber"><div class="sticky-text">Card share tracking → new VP view → demo request instrumented</div><div class="sticky-meta"><span class="rn">R4</span><div class="pd p2c"></div></div></div>
+        </div>
+        <div class="grp-lbl" style="margin-top:8px;">⚙️ #5 Multi-Tenant (Jun 17–30)</div>
+        <div class="stickies">
+          <div class="sticky s-indigo"><div class="sticky-text">Role-based access: rep / manager / admin — separated views</div><div class="sticky-meta"><span class="rn">R5</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-indigo"><div class="sticky-text">Seat management UI — add/remove reps without Y.B.</div><div class="sticky-meta"><span class="rn">R5</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-slate"><div class="sticky-text">Full zero-touch: Stripe → org → reps active → scorecard sent</div><div class="sticky-meta"><span class="rn">R5</span><div class="pd p1c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rdivider"></div>
+
+    <!-- R6 + SCALE -->
+    <div class="release-col col-r6">
+      <div class="rel-hdr"><div class="rel-title">#6 B.A.S.I.C. BETA + SCALE</div><div class="rel-tag">JUL 1–14 + BEYOND</div></div>
+      <div class="rel-body">
+        <div class="grp-lbl">💼 B.A.S.I.C. Phase-Flip (R6)</div>
+        <div class="stickies">
+          <div class="sticky s-pink"><div class="sticky-text">Phase-flip detection: MEDDIC → B.A.S.I.C. switch when Econ. Buyer confirmed</div><div class="sticky-meta"><span class="rn">R6</span><div class="pd p1c"></div></div></div>
+          <div class="sticky s-pink"><div class="sticky-text">B.A.S.I.C. post-call scoring: Bridge, Articulate, Support, Initiate, Clarify</div><div class="sticky-meta"><span class="rn">R6</span><div class="pd p2c"></div></div></div>
+        </div>
+        <div class="grp-lbl" style="margin-top:8px;">🌐 Scale (Oct 2026+)</div>
+        <div class="stickies">
+          <div class="sticky s-purple"><div class="sticky-text">Salesforce native integration — replaces HubSpot for enterprise</div><div class="sticky-meta"><div class="pd p1c"></div></div></div>
+          <div class="sticky s-slate"><div class="sticky-text">SSO/SAML 2.0 — required for enterprise 25+ seats</div><div class="sticky-meta"><div class="pd p1c"></div></div></div>
+          <div class="sticky s-amber"><div class="sticky-text">Multi-methodology: MEDDIC + Sandler + SPIN + custom frameworks</div><div class="sticky-meta"><div class="pd p2c"></div></div></div>
+          <div class="sticky s-green"><div class="sticky-text">SOC 2 Type II audit — financial services vertical entry gate</div><div class="sticky-meta"><div class="pd p2c"></div></div></div>
+          <div class="sticky s-lime"><div class="sticky-text">LinkedIn coaching card embed — rep posts MEDDIC badge to profile</div><div class="sticky-meta"><div class="pd p3c"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <span class="fnote">📍 Left = most important · Top of each column = highest priority within release</span>
+  <span class="fnote">🟢 P1 must ship · 🟡 P2 next version · ⚪ P3 nice to have · SG = Solution Goal</span>
+  <span class="fnote">Each release ≈ 2 weeks · Devanshu + Y.B. · Apr 22 – Jul 14 2026</span>
+  <span class="fcopy">Copyright © 2026, VoxIntel AI, Inc. — All Rights Reserved. Confidential.</span>
+</div>
+
+</body>
+</html>
